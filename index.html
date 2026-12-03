@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://*.supabase.co; img-src 'self' data:">
+<title>Persona One – Gestion des joueurs RP</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#eef2fb;--ink:#1b2233;--muted:#56607a;--blue:#2f3cf0;--blue2:#4a7be8;--line:#dfe4f1;--card:#fff;--ok:#1a9a5b;--no:#d8453b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1424;--bg2:#161d33;--ink:#e8ecf8;--muted:#9aa5c4;--blue:#6b78ff;--blue2:#7fa3f5;--line:#273052;--card:#1a2240;--ok:#38c488;--no:#ff7a70;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:20px;padding:20px 0;justify-content:space-between}
+.logo{font-weight:800;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.dots{width:32px;height:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.dots i{border-radius:50%;background:var(--blue)}.dots i:nth-child(2n){opacity:.5}.dots i:nth-child(5n){opacity:.2}
+.who{display:flex;align-items:center;gap:14px;font-size:15px}.who b{color:var(--blue2)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:40px;padding:13px 26px;font:700 16px "Figtree",system-ui,sans-serif;cursor:pointer}
+.btn2{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:40px;padding:9px 18px;font:600 14px "Figtree",system-ui,sans-serif;cursor:pointer}
+.sm{padding:6px 12px;font-size:13px;border-radius:8px}.dg{color:var(--no)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.hero{background:var(--bg2);padding:52px 0 60px}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+.crumb{color:var(--muted);margin:0 0 6px}.crumb b{color:var(--ink)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.1;margin:0 0 18px;color:var(--blue2);font-weight:700}
+.lead{font-size:18px;color:var(--muted);max-width:52ch;margin:0 0 22px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tab{flex:1;padding:10px;border:0;border-bottom:3px solid var(--line);background:none;color:var(--muted);font:600 16px "Figtree",system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--blue2);border-color:var(--blue)}
+label{display:block;font-size:14px;color:var(--muted);margin:0 0 4px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px "Figtree",system-ui,sans-serif;margin-bottom:14px}
+textarea{min-height:120px;resize:vertical}select.sm{width:auto;margin:0;padding:6px 8px;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.msg{min-height:1.4em;font-weight:700;margin:10px 0 0}.msg.e{color:var(--no)}.msg.k{color:var(--ok)}
+.feat{display:grid;gap:16px;margin-top:8px}
+.feat div{border-left:4px solid var(--blue);padding:2px 0 2px 16px}.feat h3{margin:0 0 2px;font-size:18px}.feat p{margin:0;color:var(--muted)}
+.dash{padding:28px 0 56px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 18px;color:var(--muted)}.stats b{font-size:26px;color:var(--ink);display:block;line-height:1.1}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;overflow-x:auto}
+.panel h2{margin:0 0 14px;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--muted);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.log{list-style:none;margin:0;padding:0}.log li{padding:9px 0;border-bottom:1px solid var(--line)}.log span{color:var(--muted);font-size:13px;margin-right:10px}
+.wait{max-width:560px;margin:40px auto;text-align:center}.wait h2{color:var(--blue2)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div class="wrap"><header>
+<div class="logo"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>PERSONA</div>
+<div class="who" id="who"></div>
+</header></div>
+<main id="app"></main>
+<footer><div class="wrap">Persona One – comptes et accès protégés par Supabase.</div></footer>
+
+<script>
+/* 1) Colle ici les deux valeurs de Supabase > Project Settings > API.
+   La clé "anon" est publique par conception. N'utilise JAMAIS la clé "service_role" ici. */
+var SU="https://rpiepyjagkyddkjmzpyc.supabase.co";
+var SK="sb_publishable_hVGUKCtwdVqtpaM69UFZuw_5UzTxxMt";
+
+var cfg=SU.indexOf("https://")===0,sb=cfg?supabase.createClient(SU,SK):null;
+var S=null,me=null,list=[],logs=[],mode="login",view="joueurs",msg="",mt="e";
+var GR=["Joueur","Agent","Modérateur","Administrateur"],FA=["Direction","Sécurité","Recherche","Médical","Classe D","Civil"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function mgr(){return me&&(me.grade==="Administrateur"||me.grade==="Modérateur")}
+function adm(){return me&&me.grade==="Administrateur"}
+function say(t,k){msg=t;mt=k?"k":"e"}
+
+function setup(){return '<div class="wrap dash"><div class="panel wait"><h2>Il manque la configuration</h2><p>Ouvre <b>index.html</b> et remplace <b>COLLE_ICI_TON_URL</b> et <b>COLLE_ICI_TA_CLE_ANON</b> par les valeurs de ton projet Supabase.</p></div></div>'}
+
+function home(){
+var reg=mode==="reg";
+return '<div class="hero"><div class="wrap two"><div><p class="crumb"><b>Persona One</b> › Accès joueurs</p>'+
+'<h1>Personnalisez les accès et protégez votre serveur RP</h1>'+
+'<p class="lead">Chaque joueur crée son compte, remplit la fiche de son personnage et attend la validation d’un modérateur avant d’entrer en jeu.</p>'+
+'<div class="feat"><div><h3>Comptes sécurisés</h3><p>Mots de passe chiffrés et vérifiés sur un serveur, pas dans le navigateur.</p></div>'+
+'<div><h3>Grades et validation</h3><p>Les droits sont contrôlés côté serveur : modifier la page ne donne aucun accès.</p></div>'+
+'<div><h3>Journal des actions</h3><p>Chaque autorisation, suspension ou changement de grade est enregistré.</p></div></div></div>'+
+'<form class="form" id="f" novalidate><div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-act="mode" data-m="login" aria-selected="'+!reg+'">Connexion</button><button type="button" class="tab" role="tab" data-act="mode" data-m="reg" aria-selected="'+reg+'">Inscription</button></div>'+
+(reg?'<label for="pn">Pseudo</label><input id="pn" maxlength="20" autocomplete="username">':'')+
+'<label for="em">E-mail</label><input id="em" type="email" autocomplete="email">'+
+'<label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="'+(reg?"new-password":"current-password")+'">'+
+'<button class="btn" type="submit">'+(reg?"Créer mon compte":"Se connecter")+'</button><p class="msg '+mt+'" role="status">'+esc(msg)+'</p>'+
+(reg?'<p class="note">Le premier compte créé devient administrateur. Les suivants attendent d’être autorisés.</p>':'')+'</form></div></div>';
+}
+
+function dash(){
+var h='<div class="wrap dash">';
+if(!me){return h+'<div class="panel wait"><h2>Profil introuvable</h2><p>Déconnecte-toi puis reconnecte-toi. Si le problème reste, vérifie que setup.sql a bien été exécuté.</p><button class="btn2" data-act="out">Se déconnecter</button></div></div>'}
+if(!me.autorise){return h+'<div class="panel wait"><h2>Compte en attente</h2><p>Bonjour '+esc(me.pseudo)+', un modérateur doit autoriser ton accès. Reviens plus tard.</p><button class="btn2" data-act="out">Se déconnecter</button></div></div>'}
+var tot=list.length,ok=list.filter(function(u){return u.autorise}).length;
+h+='<div class="stats"><span><b>'+tot+'</b>joueurs</span><span><b>'+ok+'</b>autorisés</span><span><b>'+(tot-ok)+'</b>en attente</span></div>';
+h+='<div class="tabs" role="tablist"><button class="tab" role="tab" data-act="view" data-v="joueurs" aria-selected="'+(view==="joueurs")+'">Joueurs</button><button class="tab" role="tab" data-act="view" data-v="perso" aria-selected="'+(view==="perso")+'">Mon personnage</button>'+(mgr()?'<button class="tab" role="tab" data-act="view" data-v="journal" aria-selected="'+(view==="journal")+'">Journal</button>':'')+'</div>';
+if(view==="perso"){
+h+='<form class="panel" id="pf"><h2>Fiche de mon personnage</h2><label for="cn">Nom du personnage</label><input id="cn" maxlength="40" value="'+esc(me.nom)+'"><label for="ca">Âge</label><input id="ca" type="number" min="1" max="120" value="'+esc(me.age)+'"><label for="cf">Faction</label><select id="cf">'+FA.map(function(f){return '<option'+(me.faction===f?' selected':'')+'>'+f+'</option>'}).join("")+'</select><label for="ch">Histoire</label><textarea id="ch" maxlength="600">'+esc(me.histoire)+'</textarea><button class="btn" type="submit">Enregistrer la fiche</button><p class="msg '+mt+'" role="status">'+esc(msg)+'</p></form>';
+}else if(view==="journal"&&mgr()){
+h+='<div class="panel"><h2>Journal</h2><ul class="log">'+(logs.length?logs.map(function(l){return '<li><span>'+esc(new Date(l.created_at).toLocaleString("fr-FR"))+'</span>'+esc(l.texte)+'</li>'}).join(""):'<li>Aucune action pour l’instant.</li>')+'</ul><p class="msg e" role="status">'+esc(msg)+'</p></div>';
+}else{
+h+='<div class="panel"><h2>Joueurs</h2><table><thead><tr><th>Pseudo</th><th>Personnage</th><th>Faction</th><th>Grade</th><th>Autorisé</th>'+(mgr()?'<th>Actions</th>':'')+'</tr></thead><tbody>'+
+list.map(function(u){var self=u.id===me.id,id=esc(u.id);
+var g=adm()&&!self?'<select class="sm" data-act="grade" data-u="'+id+'" aria-label="Grade de '+esc(u.pseudo)+'">'+GR.map(function(x){return '<option'+(u.grade===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select>':esc(u.grade);
+var a=mgr()&&!self&&(u.grade!=="Administrateur"||adm())?'<button class="btn2 sm" data-act="tog" data-u="'+id+'" data-v="'+(!u.autorise)+'">'+(u.autorise?"Suspendre":"Autoriser")+'</button>'+(adm()?'<button class="btn2 sm dg" data-act="del" data-u="'+id+'">Supprimer</button>':''):'';
+return '<tr><td>'+esc(u.pseudo)+(self?' (toi)':'')+'</td><td>'+esc(u.nom||"–")+'</td><td>'+esc(u.faction||"–")+'</td><td>'+g+'</td><td class="'+(u.autorise?"yes":"no")+'">'+(u.autorise?"Oui":"Non")+'</td>'+(mgr()?'<td><div class="acts">'+a+'</div></td>':'')+'</tr>'}).join("")+'</tbody></table><p class="msg e" role="status">'+esc(msg)+'</p></div>';
+}
+return h+'</div>';
+}
+
+function render(){
+document.getElementById("who").innerHTML=S&&me?'<span>'+esc(me.pseudo)+' · <b>'+esc(me.grade)+'</b></span><button class="btn2" data-act="out">Déconnexion</button>':(S?'<button class="btn2" data-act="out">Déconnexion</button>':'');
+document.getElementById("app").innerHTML=!cfg?setup():(S?dash():home());
+}
+async function load(s){
+S=s;me=null;list=[];logs=[];
+if(S){
+var r=await sb.from("profiles").select("*").eq("id",S.user.id).single();me=r.data;
+if(me&&me.autorise){list=(await sb.from("profiles").select("*").order("created_at")).data||[];
+if(mgr())logs=(await sb.from("journal").select("*").order("created_at",{ascending:false}).limit(50)).data||[]}
+}
+render();
+}
+async function rpc(n,a){var r=await sb.rpc(n,a);say(r.error?"Action refusée par le serveur.":"");await load(S)}
+
+document.addEventListener("click",async function(e){
+var b=e.target.closest("[data-act]");if(!b||b.tagName==="SELECT")return;
+var a=b.dataset.act;
+if(a==="mode"){mode=b.dataset.m;msg="";render()}
+else if(a==="view"){view=b.dataset.v;msg="";render()}
+else if(a==="out"){await sb.auth.signOut();msg=""}
+else if(a==="tog"){rpc("set_autorise",{cible:b.dataset.u,val:b.dataset.v==="true"})}
+else if(a==="del"){rpc("supprimer_joueur",{cible:b.dataset.u})}
+});
+document.addEventListener("change",function(e){var s=e.target;if(s.dataset&&s.dataset.act==="grade")rpc("set_grade",{cible:s.dataset.u,g:s.value})});
+document.addEventListener("submit",async function(e){
+e.preventDefault();var id=e.target.id;
+if(id==="f"){
+var em=document.getElementById("em").value.trim(),p=document.getElementById("pw").value;
+if(!em){say("Indique ton e-mail.");return render()}
+if(mode==="reg"){
+var n=document.getElementById("pn").value.trim();
+if(!/^[\wÀ-ÿ-]{3,20}$/.test(n)){say("Pseudo : 3 à 20 lettres, chiffres, _ ou -.");return render()}
+if(p.length<8){say("Le mot de passe doit faire au moins 8 caractères.");return render()}
+var r=await sb.auth.signUp({email:em,password:p,options:{data:{pseudo:n}}});
+if(r.error){say("Inscription impossible : pseudo ou e-mail déjà utilisé, ou mot de passe trop faible.");render()}
+else if(!r.data.session){mode="login";say("Compte créé. Confirme ton e-mail, puis connecte-toi.",1);render()}
+}else{
+var l=await sb.auth.signInWithPassword({email:em,password:p});
+if(l.error){say("E-mail ou mot de passe incorrect.");render()}else{say("")}
+}
+}else if(id==="pf"){
+var ag=document.getElementById("ca").value;
+var u=await sb.from("profiles").update({nom:document.getElementById("cn").value.trim(),age:ag?+ag:null,faction:document.getElementById("cf").value,histoire:document.getElementById("ch").value}).eq("id",me.id);
+say(u.error?"Fiche non enregistrée (vérifie les valeurs).":"Fiche enregistrée.",!u.error);await load(S);
+}
+});
+if(cfg){sb.auth.onAuthStateChange(function(_e,s){setTimeout(function(){load(s)},0)})}else{render()}
+</script>
+</body>
+</html>
